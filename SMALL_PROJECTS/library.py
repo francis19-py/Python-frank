@@ -98,7 +98,23 @@ class Library:
         print(f"Books available in {self.name}:")
         for book in self.books:
             print(book)
+    def borrow_book(self, member_id, isbn):
+        member = next((m for m in self.members if m.member_id == member_id), None)
+        if not member:
+            print(f"No member found with ID: {member_id}")
+            return
 
+        book = self.find_book(isbn)
+        if not book:
+            print(f"No book found with ISBN: {isbn}")
+            return
+
+        if book.is_available:
+            book.borrow_book()
+            member.borrowed_books.append(book)
+            print(f"{member.name} has borrowed  {book.title}")
+        else:
+            print(f"Sorry, '{book.title}' is currently unavailable.")
 class Member:
     def __init__(self, name, member_id):
         self.name = name
