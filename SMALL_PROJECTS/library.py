@@ -112,9 +112,22 @@ class Library:
         if book.is_available:
             book.borrow_book()
             member.borrowed_books.append(book)
-            print(f"{member.name} has borrowed  {book.title}")
         else:
             print(f"Sorry, '{book.title}' is currently unavailable.")
+
+    def return_book(self, member_id, isbn):
+        member = next((m for m in self.members if m.member_id == member_id), None)
+        if not member:
+            print(f"No member found with ID: {member_id}")
+            return
+
+        book = next((b for b in member.borrowed_books if b.isbn == isbn), None)
+        if not book:
+            print(f"No borrowed book found with ISBN: {isbn} for member ID: {member_id}")
+            return
+
+        book.return_book()
+        member.borrowed_books.remove(book)        
 class Member:
     def __init__(self, name, member_id):
         self.name = name
@@ -159,6 +172,12 @@ class StaffMember(Member):
 
 library = Library("Cooperative Library")
 
+book1 = Book("Python Basics", "John Smith", "111")
+book2 = Book("Python Advanced", "Jane Doe", "222")
+
+library.add_book(book1)
+library.add_book(book2)
+
 student1 = StudentMember(
     "Francis", "M001", "Computer Science", "ST101"
 )
@@ -168,10 +187,18 @@ staff1 = StaffMember(
 )
 
 library.register_member(student1)
-library.register_member(staff1)
+#library.register_member(staff1)
 
-for member in library.members:
-    print(member)
+library.borrow_book("M001", "111")
+
+print("\nBook status: ")
+print(book1)
+
+print("\n Member borrowng records: ")
+student1.display_borrowed_books()
+  # Student borrows a book
+'''for member in library.members:
+    print(member)'''
 
 '''
 library = Library("Cooperative Library")
