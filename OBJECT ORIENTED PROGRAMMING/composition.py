@@ -1,5 +1,5 @@
 #Composition means building a class using objects of other classes.
-
+#compostisition allows us to create complex types by combining objects of other types. It is a way to model a "has-a" relationship between classes.
 '''class Engine:
 
     def start(self):
@@ -37,3 +37,6 @@ class Computer:
         self.Processor.process()
         self.Memory.load_data()
         print("Computer has started successfully")
+
+computer1 = Computer()
+computer1.start_computer()
