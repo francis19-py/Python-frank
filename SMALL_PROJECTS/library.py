@@ -99,22 +99,38 @@ class Library:
         for book in self.books:
             print(book)
     def borrow_book(self, member_id, isbn):
-        member = next((m for m in self.members if m.member_id == member_id), None)
-        if not member:
-            print(f"No member found with ID: {member_id}")
-            return
+        try:
+            m_id = (input("Enter the member's id: "))
 
-        book = self.find_book(isbn)
-        if not book:
-            print(f"No book found with ISBN: {isbn}")
+            member = next((m for m in self.members if m.member_id == m_id), None)
+            if not member:
+                print(f"No member found with ID: {m_id}")
+                return
+        except ValueError:
+            print("Invalid input. Please enter a valid member ID.")
             return
-
-        if book.is_available:
-            book.borrow_book()
-            member.borrowed_books.append(book)
+        try:
+            b_isbn = (input("Enter the ISBN of the book you want to borrow: "))
+            book = self.find_book(b_isbn)
+            if not book:
+                print(f"No book found with ISBN: {b_isbn}")
+                return
+            borrowed = False
+            if book.is_available:
+                book.borrow_book()
+                borrowed = True
+                member.borrowed_books.append(book)
+            else:
+                if borrowed:
+                    print(f"You have successfully borrowed '{book.title}'.")
+                print(f"Sorry, '{book.title}' is currently unavailable.")
+        except ValueError:
+            print("Invalid input. Please enter a valid ISBN.")
         else:
-            print(f"Sorry, '{book.title}' is currently unavailable.")
+            print("borrowing process successful.")
 
+        finally:
+            print("Borrowing process completed.")
     def return_book(self, member_id, isbn):
         member = next((m for m in self.members if m.member_id == member_id), None)
         if not member:
